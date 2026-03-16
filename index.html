@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Titan Fitness Club | Premium Gym in Ahmedabad</title>
+<meta name="description" content="Titan Fitness Club – Ahmedabad's premier fitness destination. World-class equipment, certified trainers, and high-energy training environment."/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --black:#0f0f0f;
+  --dark:#1a1a1a;
+  --darker:#141414;
+  --gray:#2a2a2a;
+  --light-gray:#888;
+  --red:#ff3c00;
+  --red-dark:#cc3000;
+  --white:#ffffff;
+  --off-white:#e8e8e8;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--black);}
+::-webkit-scrollbar-thumb{background:var(--red);border-radius:3px;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;width:100%;z-index:1000;background:rgba(15,15,15,0.97);border-bottom:2px solid var(--red);transition:all .3s;}
+.nav-inner{max-width:1300px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:70px;}
+.logo{font-family:'Bebas Neue',cursive;font-size:2rem;color:var(--white);letter-spacing:3px;text-decoration:none;}
+.logo span{color:var(--red);}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{color:var(--off-white);text-decoration:none;font-size:.9rem;font-weight:500;letter-spacing:1px;text-transform:uppercase;transition:color .3s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--red);transition:width .3s;}
+.nav-links a:hover{color:var(--red);}
+.nav-links a:hover::after{width:100%;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;}
+.hamburger span{width:26px;height:2px;background:var(--white);transition:all .3s;display:block;}
+.mobile-menu{display:none;position:fixed;top:70px;left:0;width:100%;background:var(--darker);border-top:1px solid var(--gray);z-index:999;padding:1.5rem 2rem;flex-direction:column;gap:1.2rem;}
+.mobile-menu a{color:var(--off-white);text-decoration:none;font-size:1.1rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid var(--gray);padding-bottom:.8rem;}
+.mobile-menu.open{display:flex;}
+
+/* HERO */
+#home{position:relative;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600&q=80') center/cover no-repeat;transform:scale(1.05);transition:transform 8s ease;}
+.hero-bg.loaded{transform:scale(1);}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(15,15,15,.92) 0%,rgba(15,15,15,.65) 60%,rgba(255,60,0,.08) 100%);}
+.hero-content{position:relative;z-index:2;text-align:center;padding:0 2rem;max-width:900px;}
+.hero-tag{display:inline-block;background:var(--red);color:var(--white);font-size:.75rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:.4rem 1.2rem;margin-bottom:1.5rem;}
+.hero-content h1{font-family:'Bebas Neue',cursive;font-size:clamp(4rem,10vw,9rem);line-height:.95;letter-spacing:4px;margin-bottom:1.5rem;}
+.hero-content h1 span{color:var(--red);}
+.hero-content p{font-size:clamp(1rem,2vw,1.25rem);color:var(--off-white);margin-bottom:2.5rem;font-weight:300;letter-spacing:.5px;}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.btn{display:inline-block;padding:.9rem 2.2rem;font-size:.9rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;text-decoration:none;transition:all .3s;cursor:pointer;border:none;font-family:'Inter',sans-serif;}
+.btn-primary{background:var(--red);color:var(--white);}
+.btn-primary:hover{background:var(--red-dark);transform:translateY(-2px);}
+.btn-outline{background:transparent;color:var(--white);border:2px solid var(--white);}
+.btn-outline:hover{background:var(--white);color:var(--black);transform:translateY(-2px);}
+.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:.5rem;color:var(--light-gray);font-size:.75rem;letter-spacing:2px;text-transform:uppercase;}
+.hero-scroll i{animation:bounce 2s infinite;}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(6px);}}
+
+/* STATS BAR */
+.stats-bar{background:var(--red);padding:1.5rem 2rem;}
+.stats-inner{max-width:1300px;margin:0 auto;display:flex;justify-content:space-around;flex-wrap:wrap;gap:1rem;}
+.stat{text-align:center;}
+.stat-num{font-family:'Bebas Neue',cursive;font-size:2.5rem;letter-spacing:2px;}
+.stat-label{font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:2px;opacity:.85;}
+
+/* SECTIONS COMMON */
+section{padding:6rem 2rem;}
+.section-tag{display:inline-block;background:var(--red);color:var(--white);font-size:.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:.35rem 1rem;margin-bottom:1rem;}
+.section-title{font-family:'Bebas Neue',cursive;font-size:clamp(2.5rem,6vw,4.5rem);letter-spacing:3px;line-height:1;margin-bottom:1rem;}
+.section-title span{color:var(--red);}
+.section-sub{color:var(--light-gray);font-size:1rem;max-width:550px;line-height:1.7;}
+.section-center{text-align:center;}
+.section-center .section-sub{margin:0 auto 3.5rem;}
+.container{max-width:1300px;margin:0 auto;}
+
+/* ABOUT */
+#about{background:var(--darker);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.about-img-wrap{position:relative;overflow:hidden;}
+.about-img-wrap img{width:100%;height:520px;object-fit:cover;display:block;transition:transform .6s ease;}
+.about-img-wrap:hover img{transform:scale(1.04);}
+.about-img-wrap::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;border:3px solid var(--red);transform:translate(14px,14px);z-index:-1;}
+.about-text .section-sub{margin-bottom:2rem;}
+.about-features{display:flex;flex-direction:column;gap:1rem;margin-bottom:2.5rem;}
+.about-feat{display:flex;align-items:center;gap:1rem;font-size:.95rem;color:var(--off-white);}
+.about-feat i{color:var(--red);font-size:1.1rem;width:20px;}
+
+/* PROGRAMS */
+#programs{background:var(--black);}
+.programs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-top:3.5rem;}
+.prog-card{background:var(--dark);overflow:hidden;transition:transform .3s;cursor:default;}
+.prog-card:hover{transform:translateY(-6px);}
+.prog-card:hover .prog-img img{transform:scale(1.06);}
+.prog-img{overflow:hidden;height:210px;}
+.prog-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;display:block;}
+.prog-body{padding:1.5rem;}
+.prog-body h3{font-family:'Bebas Neue',cursive;font-size:1.6rem;letter-spacing:2px;margin-bottom:.5rem;}
+.prog-body p{color:var(--light-gray);font-size:.9rem;line-height:1.7;}
+.prog-tag{display:inline-block;background:var(--red);color:var(--white);font-size:.7rem;font-weight:700;letter-spacing:2px;padding:.25rem .7rem;margin-bottom:.8rem;}
+
+/* TRAINERS */
+#trainers{background:var(--darker);}
+.trainers-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem;margin-top:3.5rem;}
+.trainer-card{background:var(--dark);overflow:hidden;transition:transform .3s;}
+.trainer-card:hover{transform:translateY(-6px);}
+.trainer-card:hover .trainer-img img{transform:scale(1.06);}
+.trainer-img{overflow:hidden;height:300px;}
+.trainer-img img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s;display:block;}
+.trainer-body{padding:1.5rem;}
+.trainer-body h3{font-family:'Bebas Neue',cursive;font-size:1.5rem;letter-spacing:2px;margin-bottom:.25rem;}
+.trainer-spec{color:var(--red);font-size:.8rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:.8rem;}
+.trainer-body p{color:var(--light-gray);font-size:.88rem;line-height:1.7;}
+
+/* WHY CHOOSE */
+#why{background:var(--black);}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:2rem;margin-top:3.5rem;}
+.why-card{background:var(--dark);padding:2.5rem 2rem;text-align:center;border-bottom:3px solid transparent;transition:all .3s;}
+.why-card:hover{border-bottom-color:var(--red);transform:translateY(-5px);}
+.why-icon{width:64px;height:64px;background:var(--red);display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;font-size:1.6rem;}
+.why-card h3{font-family:'Bebas Neue',cursive;font-size:1.4rem;letter-spacing:2px;margin-bottom:.8rem;}
+.why-card p{color:var(--light-gray);font-size:.88rem;line-height:1.7;}
+
+/* GALLERY */
+#gallery{background:var(--darker);}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:auto;gap:8px;margin-top:3.5rem;}
+.gal-item{overflow:hidden;height:220px;}
+.gal-item:nth-child(1){grid-column:span 2;height:280px;}
+.gal-item:nth-child(5){grid-column:span 2;height:240px;}
+.gal-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease;}
+.gal-item:hover img{transform:scale(1.08);}
+
+/* REVIEWS */
+#reviews{background:var(--black);}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;margin-top:3.5rem;}
+.review-card{background:var(--dark);padding:2.5rem;position:relative;border-top:3px solid var(--red);}
+.review-quote{font-family:'Bebas Neue',cursive;font-size:6rem;color:var(--red);opacity:.15;position:absolute;top:-.5rem;left:1.5rem;line-height:1;}
+.stars{color:var(--red);margin-bottom:1rem;font-size:1rem;}
+.review-text{color:var(--off-white);font-size:.95rem;line-height:1.8;margin-bottom:1.5rem;font-style:italic;}
+.reviewer{display:flex;align-items:center;gap:1rem;}
+.reviewer img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--red);}
+.reviewer-name{font-weight:700;font-size:.95rem;}
+.reviewer-label{color:var(--light-gray);font-size:.8rem;}
+
+/* CONTACT */
+#contact{background:var(--darker);}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;margin-top:3.5rem;}
+.contact-info{display:flex;flex-direction:column;gap:1.5rem;}
+.info-item{display:flex;gap:1.2rem;align-items:flex-start;}
+.info-icon{width:44px;height:44px;background:var(--red);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1rem;}
+.info-item h4{font-size:.8rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:.25rem;}
+.info-item p{color:var(--off-white);font-size:.9rem;line-height:1.6;}
+.map-wrap{margin-top:1.5rem;overflow:hidden;}
+.map-wrap iframe{width:100%;height:250px;border:none;filter:grayscale(80%) invert(92%) contrast(90%);}
+.contact-form{display:flex;flex-direction:column;gap:1rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.contact-form input,.contact-form textarea{width:100%;background:var(--gray);border:1px solid #333;color:var(--white);padding:.9rem 1.2rem;font-family:'Inter',sans-serif;font-size:.9rem;outline:none;transition:border-color .3s;}
+.contact-form input:focus,.contact-form textarea:focus{border-color:var(--red);}
+.contact-form textarea{resize:vertical;min-height:140px;}
+.contact-form ::placeholder{color:var(--light-gray);}
+
+/* FOOTER */
+footer{background:var(--black);border-top:2px solid var(--red);padding:4rem 2rem 2rem;}
+.footer-inner{max-width:1300px;margin:0 auto;}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem;}
+.footer-brand .logo{display:block;margin-bottom:1rem;}
+.footer-brand p{color:var(--light-gray);font-size:.88rem;line-height:1.8;max-width:280px;margin-bottom:1.5rem;}
+.socials{display:flex;gap:.75rem;}
+.social-btn{width:40px;height:40px;background:var(--gray);display:flex;align-items:center;justify-content:center;color:var(--white);font-size:.95rem;transition:background .3s;}
+.social-btn:hover{background:var(--red);}
+.footer-col h4{font-family:'Bebas Neue',cursive;font-size:1.2rem;letter-spacing:2px;margin-bottom:1.2rem;color:var(--red);}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.7rem;}
+.footer-col ul a{color:var(--light-gray);text-decoration:none;font-size:.88rem;transition:color .3s;}
+.footer-col ul a:hover{color:var(--red);}
+.footer-col p{color:var(--light-gray);font-size:.88rem;line-height:1.8;}
+.footer-bottom{border-top:1px solid var(--gray);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.footer-bottom p{color:var(--light-gray);font-size:.82rem;}
+.footer-bottom span{color:var(--red);}
+
+/* FADE-IN */
+.fade-in{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease;}
+.fade-in.visible{opacity:1;transform:translateY(0);}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .about-grid,.contact-grid{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr 1fr;}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);}
+  .gallery-grid .gal-item{height:200px;}
+  .gal-item:nth-child(1),.gal-item:nth-child(5){grid-column:span 1;height:200px;}
+}
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  section{padding:4rem 1.5rem;}
+  .form-row{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr;}
+  .stats-inner{flex-direction:row;justify-content:space-around;}
+  .footer-bottom{flex-direction:column;text-align:center;}
+}
+@media(max-width:480px){
+  .gallery-grid{grid-template-columns:1fr;}
+  .gal-item{height:220px!important;grid-column:span 1!important;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#home" class="logo">TITAN <span>FITNESS</span></a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#trainers">Trainers</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="menuBtn" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="closeMobile()">Home</a>
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#programs" onclick="closeMobile()">Programs</a>
+  <a href="#trainers" onclick="closeMobile()">Trainers</a>
+  <a href="#gallery" onclick="closeMobile()">Gallery</a>
+  <a href="#reviews" onclick="closeMobile()">Reviews</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content fade-in">
+    <div class="hero-tag">&#9650; Ahmedabad's Premier Gym</div>
+    <h1>Train Hard.<br/><span>Become</span> Stronger.</h1>
+    <p>Premium fitness training and world-class equipment.<br/>Your transformation starts here.</p>
+    <div class="hero-btns">
+      <a href="#programs" class="btn btn-primary">View Programs</a>
+      <a href="#contact" class="btn btn-outline">Join the Gym</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <i class="fas fa-chevron-down"></i>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat"><div class="stat-num">1500+</div><div class="stat-label">Active Members</div></div>
+    <div class="stat"><div class="stat-num">18+</div><div class="stat-label">Expert Trainers</div></div>
+    <div class="stat"><div class="stat-num">12+</div><div class="stat-label">Training Programs</div></div>
+    <div class="stat"><div class="stat-num">7</div><div class="stat-label">Years of Excellence</div></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap fade-in">
+        <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=800&q=80" alt="Titan Fitness Club interior"/>
+      </div>
+      <div class="fade-in">
+        <div class="section-tag">About Us</div>
+        <h2 class="section-title">Built For <span>Champions</span></h2>
+        <p class="section-sub">At Titan Fitness Club, we believe fitness is a lifestyle, not a phase. Established in Ahmedabad, we've been transforming bodies and mindsets with relentless dedication, professional guidance, and a training environment designed to push limits.</p>
+        <div class="about-features">
+          <div class="about-feat"><i class="fas fa-check-circle"></i> State-of-the-art imported equipment</div>
+          <div class="about-feat"><i class="fas fa-check-circle"></i> 15,000 sq. ft. premium training floor</div>
+          <div class="about-feat"><i class="fas fa-check-circle"></i> Dedicated zones for cardio, weights & CrossFit</div>
+          <div class="about-feat"><i class="fas fa-check-circle"></i> Nutrition & diet consultation included</div>
+          <div class="about-feat"><i class="fas fa-check-circle"></i> Air-conditioned with premium changing rooms</div>
+        </div>
+        <a href="#programs" class="btn btn-primary">Explore Programs</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section id="programs">
+  <div class="container">
+    <div class="section-center fade-in">
+      <div class="section-tag">What We Offer</div>
+      <h2 class="section-title">Our Training <span>Programs</span></h2>
+      <p class="section-sub">Structured programs designed by certified professionals to deliver real, measurable results for every fitness goal.</p>
+    </div>
+    <div class="programs-grid">
+      <div class="prog-card fade-in">
+        <div class="prog-img"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&q=80" alt="Strength Training"/></div>
+        <div class="prog-body"><div class="prog-tag">Strength</div><h3>Strength Training</h3><p>Build raw power and muscle mass with our structured strength training modules using free weights and machines.</p></div>
+      </div>
+      <div class="prog-card fade-in">
+        <div class="prog-img"><img src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=600&q=80" alt="Weight Loss"/></div>
+        <div class="prog-body"><div class="prog-tag">Fat Burn</div><h3>Weight Loss Program</h3><p>Accelerate fat loss with tailored cardio sessions, HIIT workouts, and dietary guidance from our experts.</p></div>
+      </div>
+      <div class="prog-card fade-in">
+        <div class="prog-img"><img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?w=600&q=80" alt="Personal Training"/></div>
+        <div class="prog-body"><div class="prog-tag">1-on-1</div><h3>Personal Training</h3><p>One-on-one sessions with certified trainers crafting custom plans built entirely around your goals and schedule.</p></div>
+      </div>
+      <div class="prog-card fade-in">
+        <div class="prog-img"><img src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=600&q=80" alt="CrossFit"/></div>
+        <div class="prog-body"><div class="prog-tag">CrossFit</div><h3>CrossFit Training</h3><p>Functional high-intensity workouts that build endurance, agility, and total-body conditioning.</p></div>
+      </div>
+      <div class="prog-card fade-in">
+        <div class="prog-img"><img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600&q=80" alt="Bodybuilding"/></div>
+        <div class="prog-body"><div class="prog-tag">Build</div><h3>Bodybuilding Program</h3><p>Sculpt and define your physique with structured hypertrophy training and competition-level prep support.</p></div>
+      </div>
+      <div class="prog-card fade-in">
+        <div class="prog-img"><img src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?w=600&q=80" alt="Cardio Training"/></div>
+        <div class="prog-body"><div class="prog-tag">Cardio</div><h3>Cardio Training</h3><p>Boost heart health and stamina with treadmills, cycles, ellipticals, and group cardio classes.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRAINERS -->
+<section id="trainers">
+  <div class="container">
+    <div class="section-center fade-in">
+      <div class="section-tag">Meet the Team</div>
+      <h2 class="section-title">Our Expert <span>Trainers</span></h2>
+      <p class="section-sub">A team of certified, passionate professionals dedicated to guiding every member toward their best self.</p>
+    </div>
+    <div class="trainers-grid">
+      <div class="trainer-card fade-in">
+        <div class="trainer-img"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80" alt="Arjun Mehta"/></div>
+        <div class="trainer-body"><h3>Arjun Mehta</h3><p class="trainer-spec">Strength & Powerlifting</p><p>Certified NSCA strength coach with 10+ years helping athletes and beginners unlock peak power.</p></div>
+      </div>
+      <div class="trainer-card fade-in">
+        <div class="trainer-img"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600&q=80" alt="Priya Sharma"/></div>
+        <div class="trainer-body"><h3>Priya Sharma</h3><p class="trainer-spec">Weight Loss & HIIT</p><p>ACE-certified trainer specializing in fat loss, metabolic conditioning, and motivational group sessions.</p></div>
+      </div>
+      <div class="trainer-card fade-in">
+        <div class="trainer-img"><img src="https://images.unsplash.com/photo-1601422407692-ec4eeec1d9b3?w=600&q=80" alt="Rohan Patel"/></div>
+        <div class="trainer-body"><h3>Rohan Patel</h3><p class="trainer-spec">CrossFit & Functional</p><p>CrossFit Level 2 coach with expertise in athletic performance, mobility, and sport-specific training.</p></div>
+      </div>
+      <div class="trainer-card fade-in">
+        <div class="trainer-img"><img src="https://images.unsplash.com/photo-1548690312-e3b507d8c110?w=600&q=80" alt="Kavya Joshi"/></div>
+        <div class="trainer-body"><h3>Kavya Joshi</h3><p class="trainer-spec">Nutrition & Body Composition</p><p>Sports nutritionist and personal trainer helping members align diet and training for maximum results.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why">
+  <div class="container">
+    <div class="section-center fade-in">
+      <div class="section-tag">Why Titan</div>
+      <h2 class="section-title">Why Choose <span>Us</span></h2>
+      <p class="section-sub">We don't just offer a gym — we offer an ecosystem built for transformation and elite performance.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card fade-in">
+        <div class="why-icon"><i class="fas fa-dumbbell"></i></div>
+        <h3>Modern Equipment</h3>
+        <p>Premium imported machines, free weights, and dedicated zones updated regularly to match industry standards.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-icon"><i class="fas fa-award"></i></div>
+        <h3>Certified Trainers</h3>
+        <p>Every trainer holds international certifications and undergoes continuous professional development.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-icon"><i class="fas fa-user-check"></i></div>
+        <h3>Personal Guidance</h3>
+        <p>Personalized fitness assessments, customized workout plans, and regular progress tracking for all members.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-icon"><i class="fas fa-fire"></i></div>
+        <h3>High Energy Environment</h3>
+        <p>A motivating atmosphere with pumping music, great lighting, and a community that pushes each other forward.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-icon"><i class="fas fa-shield-alt"></i></div>
+        <h3>Safe & Hygienic</h3>
+        <p>Strict sanitation protocols, daily deep-cleaning, and equipment maintenance for a safe training space.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-icon"><i class="fas fa-clock"></i></div>
+        <h3>Flexible Timings</h3>
+        <p>Open 6 AM to 10 PM, 365 days a year, so you never have an excuse to miss a session.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="container">
+    <div class="section-center fade-in">
+      <div class="section-tag">Inside Titan</div>
+      <h2 class="section-title">Gym <span>Gallery</span></h2>
+      <p class="section-sub">A glimpse inside Ahmedabad's most premium fitness facility.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gal-item fade-in"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=900&q=80" alt="Gym floor"/></div>
+      <div class="gal-item fade-in"><img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600&q=80" alt="Weights"/></div>
+      <div class="gal-item fade-in"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80" alt="Trainer"/></div>
+      <div class="gal-item fade-in"><img src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=600&q=80" alt="CrossFit"/></div>
+      <div class="gal-item fade-in"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=900&q=80" alt="Cardio area"/></div>
+      <div class="gal-item fade-in"><img src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=600&q=80" alt="Running"/></div>
+      <div class="gal-item fade-in"><img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?w=600&q=80" alt="Personal training"/></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="container">
+    <div class="section-center fade-in">
+      <div class="section-tag">Testimonials</div>
+      <h2 class="section-title">Member <span>Reviews</span></h2>
+      <p class="section-sub">Real results from real members. Hear what our community has to say.</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card fade-in">
+        <div class="review-quote">"</div>
+        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p class="review-text">Titan Fitness completely changed my life. In just 6 months, I lost 18kg and built a physique I never thought possible. The trainers are incredibly knowledgeable and push you to your limits in the best way.</p>
+        <div class="reviewer">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Karan Desai"/>
+          <div><div class="reviewer-name">Karan Desai</div><div class="reviewer-label">Member since 2022</div></div>
+        </div>
+      </div>
+      <div class="review-card fade-in">
+        <div class="review-quote">"</div>
+        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p class="review-text">The best gym in Ahmedabad, hands down. The equipment is top-notch, the staff is always helpful, and the environment is unbeatable. Priya is an incredible trainer who made weight loss feel achievable.</p>
+        <div class="reviewer">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Nisha Patel"/>
+          <div><div class="reviewer-name">Nisha Patel</div><div class="reviewer-label">Member since 2023</div></div>
+        </div>
+      </div>
+      <div class="review-card fade-in">
+        <div class="review-quote">"</div>
+        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+        <p class="review-text">Joined Titan for CrossFit and it's been phenomenal. Rohan's coaching is world-class; I've gotten stronger and more flexible than I've ever been. The community here is what keeps me coming back every day.</p>
+        <div class="reviewer">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80" alt="Vivek Shah"/>
+          <div><div class="reviewer-name">Vivek Shah</div><div class="reviewer-label">Member since 2021</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-center fade-in">
+      <div class="section-tag">Find Us</div>
+      <h2 class="section-title">Get In <span>Touch</span></h2>
+      <p class="section-sub">Ready to start your transformation? Visit us or send us a message below.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="fade-in">
+        <div class="contact-info">
+          <div class="info-item">
+            <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div><h4>Address</h4><p>Plot No. 47, Sindhu Bhavan Road,<br/>Bodakdev, Ahmedabad, Gujarat 380054</p></div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon"><i class="fas fa-phone"></i></div>
+            <div><h4>Phone</h4><p>+91 79 4567 8901<br/>+91 98765 43210</p></div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon"><i class="fas fa-envelope"></i></div>
+            <div><h4>Email</h4><p>info@titanfitnessclub.in<br/>trainers@titanfitnessclub.in</p></div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon"><i class="fas fa-clock"></i></div>
+            <div><h4>Working Hours</h4><p>Monday – Saturday: 6:00 AM – 10:00 PM<br/>Sunday: 7:00 AM – 6:00 PM</p></div>
+          </div>
+        </div>
+        <div class="map-wrap">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3671.574!2d72.5298!3d23.0290!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e84f9847cf0b3%3A0xd40c5424d2b9b3c0!2sBodakdev%2C%20Ahmedabad%2C%20Gujarat!5e0!3m2!1sen!2sin!4v1700000000000" allowfullscreen="" loading="lazy" title="Titan Fitness Club Location"></iframe>
+        </div>
+      </div>
+      <div class="fade-in">
+        <form class="contact-form" id="contactForm" onsubmit="submitForm(event)">
+          <h3 style="font-family:'Bebas Neue',cursive;font-size:1.8rem;letter-spacing:3px;margin-bottom:.5rem;">Send Us a <span style="color:var(--red)">Message</span></h3>
+          <p style="color:var(--light-gray);font-size:.88rem;margin-bottom:1rem;">We'll get back to you within 24 hours.</p>
+          <div class="form-row">
+            <input type="text" id="fname" placeholder="Your Name" required/>
+            <input type="email" id="femail" placeholder="Email Address" required/>
+          </div>
+          <input type="text" placeholder="Subject"/>
+          <textarea placeholder="Your Message" required></textarea>
+          <button type="submit" class="btn btn-primary" style="align-self:flex-start;">Send Message &nbsp;<i class="fas fa-paper-plane"></i></button>
+          <div id="formMsg" style="display:none;color:var(--red);font-weight:600;margin-top:.5rem;"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#home" class="logo">TITAN <span>FITNESS</span></a>
+        <p>Ahmedabad's premier fitness destination. World-class equipment, certified trainers, and a community built for champions.</p>
+        <div class="socials">
+          <a href="#" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="social-btn" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#programs">Programs</a></li>
+          <li><a href="#trainers">Trainers</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Programs</h4>
+        <ul>
+          <li><a href="#programs">Strength Training</a></li>
+          <li><a href="#programs">Weight Loss</a></li>
+          <li><a href="#programs">Personal Training</a></li>
+          <li><a href="#programs">CrossFit</a></li>
+          <li><a href="#programs">Bodybuilding</a></li>
+          <li><a href="#programs">Cardio Training</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p>Sindhu Bhavan Rd, Bodakdev<br/>Ahmedabad – 380054<br/><br/>+91 98765 43210<br/>info@titanfitnessclub.in</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 <span>Titan Fitness Club</span>. All rights reserved. | Ahmedabad, India</p>
+      <p>Designed with <span>♥</span> for Champions</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Mobile menu toggle
+const menuBtn = document.getElementById('menuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+menuBtn.addEventListener('click', () => {
+  mobileMenu.classList.toggle('open');
+  const spans = menuBtn.querySelectorAll('span');
+  if (mobileMenu.classList.contains('open')) {
+    spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+    spans[1].style.opacity = '0';
+    spans[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
+  } else {
+    spans.forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+  }
+});
+function closeMobile() {
+  mobileMenu.classList.remove('open');
+  menuBtn.querySelectorAll('span').forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+}
+
+// Hero background load animation
+window.addEventListener('load', () => {
+  const bg = document.getElementById('heroBg');
+  const img = new Image();
+  img.src = 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600&q=80';
+  img.onload = () => bg.classList.add('loaded');
+  bg.style.backgroundImage = `url('${img.src}')`;
+});
+
+// Intersection Observer for fade-in
+const fadeEls = document.querySelectorAll('.fade-in');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+fadeEls.forEach(el => observer.observe(el));
+
+// Active nav highlight on scroll
+const sections = document.querySelectorAll('section[id], footer');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(sec => {
+    if (window.scrollY >= sec.offsetTop - 100) current = sec.getAttribute('id') || '';
+  });
+  navLinks.forEach(link => {
+    link.style.color = '';
+    if (link.getAttribute('href') === '#' + current) link.style.color = 'var(--red)';
+  });
+});
+
+// Contact form
+function submitForm(e) {
+  e.preventDefault();
+  const msg = document.getElementById('formMsg');
+  msg.style.display = 'block';
+  msg.textContent = '✓ Thank you! Your message has been sent. We\'ll be in touch soon.';
+  e.target.reset();
+  setTimeout(() => { msg.style.display = 'none'; }, 5000);
+}
+</script>
+</body>
+</html>
